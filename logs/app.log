@@ -1,0 +1,455 @@
+2026-03-25 15:50:43,562 [INFO] main: 🚀 Starting Dhaka Rental Monitoring System...
+2026-03-25 15:50:43,613 [INFO] main: ✅ Database initialized
+2026-03-25 15:50:43,614 [INFO] main: ✅ Scheduler started
+2026-03-25 15:50:43,614 [INFO] scheduler.scheduler: ⏰ Scheduler started — running every 5 min
+2026-03-25 15:50:43,614 [INFO] scheduler.scheduler: 🔄 Starting scrape cycle...
+2026-03-25 15:50:57,953 [INFO] httpx: HTTP Request: GET https://bikroy.com/en/ads/bangladesh/flats-for-rent "HTTP/1.1 404 Not Found"
+2026-03-25 15:51:06,790 [WARNING] scraper.website_scraper: Failed to fetch https://bikroy.com/en/ads/bangladesh/flats-for-rent: Client error '404 Not Found' for url 'https://bikroy.com/en/ads/bangladesh/flats-for-rent'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404
+2026-03-25 15:51:20,307 [INFO] httpx: HTTP Request: GET https://bproperty.com/en/rent/ "HTTP/1.1 301 Moved Permanently"
+2026-03-25 15:51:34,901 [INFO] httpx: HTTP Request: GET https://www.bproperty.com/en/rent/ "HTTP/1.1 308 Permanent Redirect"
+2026-03-25 15:51:40,008 [INFO] httpx: HTTP Request: GET https://www.bproperty.com/en/rent "HTTP/1.1 404 Not Found"
+2026-03-25 15:51:48,095 [WARNING] scraper.website_scraper: Failed to fetch https://bproperty.com/en/rent/: Client error '404 Not Found' for url 'https://www.bproperty.com/en/rent'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404
+2026-03-25 15:52:07,063 [WARNING] scraper.website_scraper: Failed to fetch https://lamudi.com.bd/house/rent/: [Errno -2] Name or service not known
+2026-03-25 15:52:07,067 [INFO] scheduler.scheduler: Website scraping done — 0 new listings
+2026-03-25 15:52:37,938 [ERROR] scheduler.scheduler: Scrape cycle error: Page.goto: Timeout 30000ms exceeded.
+Call log:
+navigating to "https://www.facebook.com/", waiting until "domcontentloaded"
+Traceback (most recent call last):
+  File "/home/mostasim/python/dhaka-rental-system/scheduler/scheduler.py", line 160, in start_scheduler
+    await scrape_cycle()
+  File "/home/mostasim/python/dhaka-rental-system/scheduler/scheduler.py", line 142, in scrape_cycle
+    facebook_new = await run_facebook_scraping()
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mostasim/python/dhaka-rental-system/scheduler/scheduler.py", line 101, in run_facebook_scraping
+    is_logged_in = await scraper.check_logged_in()
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mostasim/python/dhaka-rental-system/scraper/facebook_scraper.py", line 86, in check_logged_in
+    await self.page.goto("https://www.facebook.com/", wait_until="domcontentloaded")
+  File "/home/mostasim/python/dhaka-rental-system/venv/lib/python3.12/site-packages/playwright/async_api/_generated.py", line 8657, in goto
+    await self._impl_obj.goto(
+  File "/home/mostasim/python/dhaka-rental-system/venv/lib/python3.12/site-packages/playwright/_impl/_page.py", line 519, in goto
+    return await self._main_frame.goto(**locals_to_params(locals()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mostasim/python/dhaka-rental-system/venv/lib/python3.12/site-packages/playwright/_impl/_frame.py", line 145, in goto
+    await self._channel.send("goto", locals_to_params(locals()))
+  File "/home/mostasim/python/dhaka-rental-system/venv/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 59, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mostasim/python/dhaka-rental-system/venv/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 514, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TimeoutError: Page.goto: Timeout 30000ms exceeded.
+Call log:
+navigating to "https://www.facebook.com/", waiting until "domcontentloaded"
+
+2026-03-25 15:57:37,940 [INFO] scheduler.scheduler: 🔄 Starting scrape cycle...
+2026-03-25 15:57:38,165 [INFO] httpx: HTTP Request: GET https://bikroy.com/en/ads/bangladesh/flats-for-rent "HTTP/1.1 404 Not Found"
+2026-03-25 15:57:38,178 [WARNING] scraper.website_scraper: Failed to fetch https://bikroy.com/en/ads/bangladesh/flats-for-rent: Client error '404 Not Found' for url 'https://bikroy.com/en/ads/bangladesh/flats-for-rent'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404
+2026-03-25 15:57:38,402 [INFO] httpx: HTTP Request: GET https://bproperty.com/en/rent/ "HTTP/1.1 301 Moved Permanently"
+2026-03-25 15:57:38,610 [INFO] httpx: HTTP Request: GET https://www.bproperty.com/en/rent/ "HTTP/1.1 308 Permanent Redirect"
+2026-03-25 15:57:38,982 [INFO] httpx: HTTP Request: GET https://www.bproperty.com/en/rent "HTTP/1.1 404 Not Found"
+2026-03-25 15:57:39,108 [WARNING] scraper.website_scraper: Failed to fetch https://bproperty.com/en/rent/: Client error '404 Not Found' for url 'https://www.bproperty.com/en/rent'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404
+2026-03-25 15:57:40,247 [WARNING] scraper.website_scraper: Failed to fetch https://lamudi.com.bd/house/rent/: [Errno -2] Name or service not known
+2026-03-25 15:57:40,250 [INFO] scheduler.scheduler: Website scraping done — 0 new listings
+2026-03-25 15:57:41,032 [INFO] scraper.facebook_scraper: Loaded existing Facebook session
+2026-03-25 15:57:42,472 [INFO] scraper.facebook_scraper: Scraping FB group: https://www.facebook.com/groups/dhakarentalhome
+2026-03-25 15:57:52,576 [INFO] scraper.facebook_scraper: Found 0 posts in group
+2026-03-25 15:57:52,576 [INFO] scraper.facebook_scraper: Scraping FB group: https://www.facebook.com/groups/rentapartmentdhaka
+2026-03-25 15:58:02,187 [INFO] scraper.facebook_scraper: Found 0 posts in group
+2026-03-25 15:58:02,187 [INFO] scraper.facebook_scraper: Scraping FB group: https://www.facebook.com/groups/dhakabaachelorhome
+2026-03-25 15:58:15,890 [INFO] scraper.facebook_scraper: Found 0 posts in group
+2026-03-25 15:58:15,890 [INFO] scraper.facebook_scraper: Scraping FB group: https://www.facebook.com/groups/dhakaflat
+2026-03-25 15:58:31,340 [INFO] scraper.facebook_scraper: Found 3 posts in group
+2026-03-25 15:58:31,383 [INFO] scraper.facebook_scraper: Scraping FB Marketplace: https://www.facebook.com/marketplace/dhaka/propertyrentals
+2026-03-25 15:58:41,827 [INFO] scraper.facebook_scraper: Found 24 marketplace listings
+2026-03-25 15:58:42,134 [INFO] scheduler.scheduler: Facebook scraping done — 0 new listings
+2026-03-25 15:58:42,134 [INFO] scheduler.scheduler: ✅ Scrape cycle complete — 0 new listings in 64.2s
+2026-03-25 16:03:42,135 [INFO] scheduler.scheduler: 🔄 Starting scrape cycle...
+2026-03-25 16:03:42,366 [INFO] httpx: HTTP Request: GET https://bikroy.com/en/ads/bangladesh/flats-for-rent "HTTP/1.1 404 Not Found"
+2026-03-25 16:03:42,377 [WARNING] scraper.website_scraper: Failed to fetch https://bikroy.com/en/ads/bangladesh/flats-for-rent: Client error '404 Not Found' for url 'https://bikroy.com/en/ads/bangladesh/flats-for-rent'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404
+2026-03-25 16:03:42,616 [INFO] httpx: HTTP Request: GET https://bproperty.com/en/rent/ "HTTP/1.1 301 Moved Permanently"
+2026-03-25 16:03:42,847 [INFO] httpx: HTTP Request: GET https://www.bproperty.com/en/rent/ "HTTP/1.1 308 Permanent Redirect"
+2026-03-25 16:03:42,996 [INFO] httpx: HTTP Request: GET https://www.bproperty.com/en/rent "HTTP/1.1 404 Not Found"
+2026-03-25 16:03:43,050 [WARNING] scraper.website_scraper: Failed to fetch https://bproperty.com/en/rent/: Client error '404 Not Found' for url 'https://www.bproperty.com/en/rent'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404
+2026-03-25 16:03:44,355 [WARNING] scraper.website_scraper: Failed to fetch https://lamudi.com.bd/house/rent/: [Errno -2] Name or service not known
+2026-03-25 16:03:44,357 [INFO] scheduler.scheduler: Website scraping done — 0 new listings
+2026-03-25 16:03:45,260 [INFO] scraper.facebook_scraper: Loaded existing Facebook session
+2026-03-25 16:03:46,747 [INFO] scraper.facebook_scraper: Scraping FB group: https://www.facebook.com/groups/dhakarentalhome
+2026-03-25 16:03:56,991 [INFO] scraper.facebook_scraper: Found 0 posts in group
+2026-03-25 16:03:56,992 [INFO] scraper.facebook_scraper: Scraping FB group: https://www.facebook.com/groups/rentapartmentdhaka
+2026-03-25 16:04:06,945 [INFO] scraper.facebook_scraper: Found 0 posts in group
+2026-03-25 16:04:06,945 [INFO] scraper.facebook_scraper: Scraping FB group: https://www.facebook.com/groups/dhakabaachelorhome
+2026-03-25 16:04:16,801 [INFO] scraper.facebook_scraper: Found 0 posts in group
+2026-03-25 16:04:16,801 [INFO] scraper.facebook_scraper: Scraping FB group: https://www.facebook.com/groups/dhakaflat
+2026-03-25 16:04:26,646 [INFO] scraper.facebook_scraper: Found 0 posts in group
+2026-03-25 16:04:26,647 [INFO] scraper.facebook_scraper: Scraping FB Marketplace: https://www.facebook.com/marketplace/dhaka/propertyrentals
+2026-03-25 16:04:35,352 [INFO] scraper.facebook_scraper: Found 24 marketplace listings
+2026-03-25 16:04:35,666 [INFO] scheduler.scheduler: Facebook scraping done — 0 new listings
+2026-03-25 16:04:35,667 [INFO] scheduler.scheduler: ✅ Scrape cycle complete — 0 new listings in 53.5s
+2026-03-25 16:09:35,667 [INFO] scheduler.scheduler: 🔄 Starting scrape cycle...
+2026-03-25 16:09:35,887 [INFO] httpx: HTTP Request: GET https://bikroy.com/en/ads/bangladesh/flats-for-rent "HTTP/1.1 404 Not Found"
+2026-03-25 16:09:35,903 [WARNING] scraper.website_scraper: Failed to fetch https://bikroy.com/en/ads/bangladesh/flats-for-rent: Client error '404 Not Found' for url 'https://bikroy.com/en/ads/bangladesh/flats-for-rent'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404
+2026-03-25 16:09:36,101 [INFO] httpx: HTTP Request: GET https://bproperty.com/en/rent/ "HTTP/1.1 301 Moved Permanently"
+2026-03-25 16:09:36,307 [INFO] httpx: HTTP Request: GET https://www.bproperty.com/en/rent/ "HTTP/1.1 308 Permanent Redirect"
+2026-03-25 16:09:36,443 [INFO] httpx: HTTP Request: GET https://www.bproperty.com/en/rent "HTTP/1.1 404 Not Found"
+2026-03-25 16:09:36,509 [WARNING] scraper.website_scraper: Failed to fetch https://bproperty.com/en/rent/: Client error '404 Not Found' for url 'https://www.bproperty.com/en/rent'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404
+2026-03-25 16:09:37,558 [WARNING] scraper.website_scraper: Failed to fetch https://lamudi.com.bd/house/rent/: [Errno -2] Name or service not known
+2026-03-25 16:09:37,561 [INFO] scheduler.scheduler: Website scraping done — 0 new listings
+2026-03-25 16:09:38,529 [INFO] scraper.facebook_scraper: Loaded existing Facebook session
+2026-03-25 16:09:39,885 [INFO] scraper.facebook_scraper: Scraping FB group: https://www.facebook.com/groups/dhakarentalhome
+2026-03-25 16:09:50,244 [INFO] scraper.facebook_scraper: Found 0 posts in group
+2026-03-25 16:09:50,244 [INFO] scraper.facebook_scraper: Scraping FB group: https://www.facebook.com/groups/rentapartmentdhaka
+2026-03-25 16:10:00,164 [INFO] scraper.facebook_scraper: Found 0 posts in group
+2026-03-25 16:10:00,165 [INFO] scraper.facebook_scraper: Scraping FB group: https://www.facebook.com/groups/dhakabaachelorhome
+2026-03-25 16:10:10,106 [INFO] scraper.facebook_scraper: Found 0 posts in group
+2026-03-25 16:10:10,106 [INFO] scraper.facebook_scraper: Scraping FB group: https://www.facebook.com/groups/dhakaflat
+2026-03-25 16:10:20,110 [INFO] scraper.facebook_scraper: Found 0 posts in group
+2026-03-25 16:10:20,110 [INFO] scraper.facebook_scraper: Scraping FB Marketplace: https://www.facebook.com/marketplace/dhaka/propertyrentals
+2026-03-25 16:10:34,406 [INFO] scraper.facebook_scraper: Found 24 marketplace listings
+2026-03-25 16:10:34,697 [INFO] scheduler.scheduler: Facebook scraping done — 0 new listings
+2026-03-25 16:10:34,697 [INFO] scheduler.scheduler: ✅ Scrape cycle complete — 0 new listings in 59.0s
+2026-03-25 16:15:34,698 [INFO] scheduler.scheduler: 🔄 Starting scrape cycle...
+2026-03-25 16:15:34,923 [INFO] httpx: HTTP Request: GET https://bikroy.com/en/ads/bangladesh/flats-for-rent "HTTP/1.1 404 Not Found"
+2026-03-25 16:15:34,939 [WARNING] scraper.website_scraper: Failed to fetch https://bikroy.com/en/ads/bangladesh/flats-for-rent: Client error '404 Not Found' for url 'https://bikroy.com/en/ads/bangladesh/flats-for-rent'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404
+2026-03-25 16:15:35,113 [INFO] httpx: HTTP Request: GET https://bproperty.com/en/rent/ "HTTP/1.1 301 Moved Permanently"
+2026-03-25 16:15:35,319 [INFO] httpx: HTTP Request: GET https://www.bproperty.com/en/rent/ "HTTP/1.1 308 Permanent Redirect"
+2026-03-25 16:15:35,792 [INFO] httpx: HTTP Request: GET https://www.bproperty.com/en/rent "HTTP/1.1 404 Not Found"
+2026-03-25 16:15:35,842 [WARNING] scraper.website_scraper: Failed to fetch https://bproperty.com/en/rent/: Client error '404 Not Found' for url 'https://www.bproperty.com/en/rent'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404
+2026-03-25 16:15:36,868 [WARNING] scraper.website_scraper: Failed to fetch https://lamudi.com.bd/house/rent/: [Errno -2] Name or service not known
+2026-03-25 16:15:36,869 [INFO] scheduler.scheduler: Website scraping done — 0 new listings
+2026-03-25 16:15:37,861 [INFO] scraper.facebook_scraper: Loaded existing Facebook session
+2026-03-25 16:15:39,209 [INFO] scraper.facebook_scraper: Scraping FB group: https://www.facebook.com/groups/dhakarentalhome
+2026-03-25 16:15:49,582 [INFO] scraper.facebook_scraper: Found 0 posts in group
+2026-03-25 16:15:49,582 [INFO] scraper.facebook_scraper: Scraping FB group: https://www.facebook.com/groups/rentapartmentdhaka
+2026-03-25 16:15:59,497 [INFO] scraper.facebook_scraper: Found 0 posts in group
+2026-03-25 16:15:59,497 [INFO] scraper.facebook_scraper: Scraping FB group: https://www.facebook.com/groups/dhakabaachelorhome
+2026-03-25 16:16:09,434 [INFO] scraper.facebook_scraper: Found 0 posts in group
+2026-03-25 16:16:09,434 [INFO] scraper.facebook_scraper: Scraping FB group: https://www.facebook.com/groups/dhakaflat
+2026-03-25 16:16:19,444 [INFO] scraper.facebook_scraper: Found 0 posts in group
+2026-03-25 16:16:19,445 [INFO] scraper.facebook_scraper: Scraping FB Marketplace: https://www.facebook.com/marketplace/dhaka/propertyrentals
+2026-03-25 16:16:28,131 [INFO] scraper.facebook_scraper: Found 24 marketplace listings
+2026-03-25 16:16:28,424 [INFO] scheduler.scheduler: Facebook scraping done — 0 new listings
+2026-03-25 16:16:28,425 [INFO] scheduler.scheduler: ✅ Scrape cycle complete — 0 new listings in 53.7s
+2026-03-25 16:21:28,426 [INFO] scheduler.scheduler: 🔄 Starting scrape cycle...
+2026-03-25 16:21:28,636 [INFO] httpx: HTTP Request: GET https://bikroy.com/en/ads/bangladesh/flats-for-rent "HTTP/1.1 404 Not Found"
+2026-03-25 16:21:28,649 [WARNING] scraper.website_scraper: Failed to fetch https://bikroy.com/en/ads/bangladesh/flats-for-rent: Client error '404 Not Found' for url 'https://bikroy.com/en/ads/bangladesh/flats-for-rent'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404
+2026-03-25 16:21:28,834 [INFO] httpx: HTTP Request: GET https://bproperty.com/en/rent/ "HTTP/1.1 301 Moved Permanently"
+2026-03-25 16:21:29,035 [INFO] httpx: HTTP Request: GET https://www.bproperty.com/en/rent/ "HTTP/1.1 308 Permanent Redirect"
+2026-03-25 16:21:29,185 [INFO] httpx: HTTP Request: GET https://www.bproperty.com/en/rent "HTTP/1.1 404 Not Found"
+2026-03-25 16:21:29,236 [WARNING] scraper.website_scraper: Failed to fetch https://bproperty.com/en/rent/: Client error '404 Not Found' for url 'https://www.bproperty.com/en/rent'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404
+2026-03-25 16:21:30,348 [WARNING] scraper.website_scraper: Failed to fetch https://lamudi.com.bd/house/rent/: [Errno -2] Name or service not known
+2026-03-25 16:21:30,349 [INFO] scheduler.scheduler: Website scraping done — 0 new listings
+2026-03-25 16:21:31,345 [INFO] scraper.facebook_scraper: Loaded existing Facebook session
+2026-03-25 16:21:32,683 [INFO] scraper.facebook_scraper: Scraping FB group: https://www.facebook.com/groups/dhakarentalhome
+2026-03-25 16:21:43,007 [INFO] scraper.facebook_scraper: Found 0 posts in group
+2026-03-25 16:21:43,007 [INFO] scraper.facebook_scraper: Scraping FB group: https://www.facebook.com/groups/rentapartmentdhaka
+2026-03-25 16:21:52,903 [INFO] scraper.facebook_scraper: Found 0 posts in group
+2026-03-25 16:21:52,903 [INFO] scraper.facebook_scraper: Scraping FB group: https://www.facebook.com/groups/dhakabaachelorhome
+2026-03-25 16:22:02,831 [INFO] scraper.facebook_scraper: Found 0 posts in group
+2026-03-25 16:22:02,832 [INFO] scraper.facebook_scraper: Scraping FB group: https://www.facebook.com/groups/dhakaflat
+2026-03-25 16:22:12,783 [INFO] scraper.facebook_scraper: Found 0 posts in group
+2026-03-25 16:22:12,784 [INFO] scraper.facebook_scraper: Scraping FB Marketplace: https://www.facebook.com/marketplace/dhaka/propertyrentals
+2026-03-25 16:22:21,527 [INFO] scraper.facebook_scraper: Found 24 marketplace listings
+2026-03-25 16:22:21,789 [INFO] scheduler.scheduler: Facebook scraping done — 0 new listings
+2026-03-25 16:22:21,789 [INFO] scheduler.scheduler: ✅ Scrape cycle complete — 0 new listings in 53.4s
+2026-03-25 16:27:21,790 [INFO] scheduler.scheduler: 🔄 Starting scrape cycle...
+2026-03-25 16:27:22,016 [INFO] httpx: HTTP Request: GET https://bikroy.com/en/ads/bangladesh/flats-for-rent "HTTP/1.1 404 Not Found"
+2026-03-25 16:27:22,031 [WARNING] scraper.website_scraper: Failed to fetch https://bikroy.com/en/ads/bangladesh/flats-for-rent: Client error '404 Not Found' for url 'https://bikroy.com/en/ads/bangladesh/flats-for-rent'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404
+2026-03-25 16:27:22,248 [INFO] httpx: HTTP Request: GET https://bproperty.com/en/rent/ "HTTP/1.1 301 Moved Permanently"
+2026-03-25 16:27:22,499 [INFO] httpx: HTTP Request: GET https://www.bproperty.com/en/rent/ "HTTP/1.1 308 Permanent Redirect"
+2026-03-25 16:27:22,657 [INFO] httpx: HTTP Request: GET https://www.bproperty.com/en/rent "HTTP/1.1 404 Not Found"
+2026-03-25 16:27:22,716 [WARNING] scraper.website_scraper: Failed to fetch https://bproperty.com/en/rent/: Client error '404 Not Found' for url 'https://www.bproperty.com/en/rent'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404
+2026-03-25 16:27:24,057 [WARNING] scraper.website_scraper: Failed to fetch https://lamudi.com.bd/house/rent/: [Errno -2] Name or service not known
+2026-03-25 16:27:24,058 [INFO] scheduler.scheduler: Website scraping done — 0 new listings
+2026-03-25 16:27:25,026 [INFO] scraper.facebook_scraper: Loaded existing Facebook session
+2026-03-25 16:27:26,318 [INFO] scraper.facebook_scraper: Scraping FB group: https://www.facebook.com/groups/dhakarentalhome
+2026-03-25 16:27:36,613 [INFO] scraper.facebook_scraper: Found 0 posts in group
+2026-03-25 16:27:36,613 [INFO] scraper.facebook_scraper: Scraping FB group: https://www.facebook.com/groups/rentapartmentdhaka
+2026-03-25 16:27:46,589 [INFO] scraper.facebook_scraper: Found 0 posts in group
+2026-03-25 16:27:46,591 [INFO] scraper.facebook_scraper: Scraping FB group: https://www.facebook.com/groups/dhakabaachelorhome
+2026-03-25 16:27:56,562 [INFO] scraper.facebook_scraper: Found 0 posts in group
+2026-03-25 16:27:56,562 [INFO] scraper.facebook_scraper: Scraping FB group: https://www.facebook.com/groups/dhakaflat
+2026-03-25 16:28:06,569 [INFO] scraper.facebook_scraper: Found 0 posts in group
+2026-03-25 16:28:06,569 [INFO] scraper.facebook_scraper: Scraping FB Marketplace: https://www.facebook.com/marketplace/dhaka/propertyrentals
+2026-03-25 16:28:15,312 [INFO] scraper.facebook_scraper: Found 24 marketplace listings
+2026-03-25 16:28:15,582 [INFO] scheduler.scheduler: Facebook scraping done — 0 new listings
+2026-03-25 16:28:15,582 [INFO] scheduler.scheduler: ✅ Scrape cycle complete — 0 new listings in 53.8s
+2026-03-25 16:33:15,582 [INFO] scheduler.scheduler: 🔄 Starting scrape cycle...
+2026-03-25 16:33:15,791 [INFO] httpx: HTTP Request: GET https://bikroy.com/en/ads/bangladesh/flats-for-rent "HTTP/1.1 404 Not Found"
+2026-03-25 16:33:15,812 [WARNING] scraper.website_scraper: Failed to fetch https://bikroy.com/en/ads/bangladesh/flats-for-rent: Client error '404 Not Found' for url 'https://bikroy.com/en/ads/bangladesh/flats-for-rent'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404
+2026-03-25 16:33:16,006 [INFO] httpx: HTTP Request: GET https://bproperty.com/en/rent/ "HTTP/1.1 301 Moved Permanently"
+2026-03-25 16:33:16,437 [INFO] httpx: HTTP Request: GET https://www.bproperty.com/en/rent/ "HTTP/1.1 308 Permanent Redirect"
+2026-03-25 16:33:16,572 [INFO] httpx: HTTP Request: GET https://www.bproperty.com/en/rent "HTTP/1.1 404 Not Found"
+2026-03-25 16:33:16,621 [WARNING] scraper.website_scraper: Failed to fetch https://bproperty.com/en/rent/: Client error '404 Not Found' for url 'https://www.bproperty.com/en/rent'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404
+2026-03-25 16:33:17,724 [WARNING] scraper.website_scraper: Failed to fetch https://lamudi.com.bd/house/rent/: [Errno -2] Name or service not known
+2026-03-25 16:33:17,726 [INFO] scheduler.scheduler: Website scraping done — 0 new listings
+2026-03-25 16:33:18,788 [INFO] scraper.facebook_scraper: Loaded existing Facebook session
+2026-03-25 16:33:20,012 [INFO] scraper.facebook_scraper: Scraping FB group: https://www.facebook.com/groups/dhakarentalhome
+2026-03-25 16:33:30,431 [INFO] scraper.facebook_scraper: Found 0 posts in group
+2026-03-25 16:33:30,432 [INFO] scraper.facebook_scraper: Scraping FB group: https://www.facebook.com/groups/rentapartmentdhaka
+2026-03-25 16:33:40,396 [INFO] scraper.facebook_scraper: Found 0 posts in group
+2026-03-25 16:33:40,396 [INFO] scraper.facebook_scraper: Scraping FB group: https://www.facebook.com/groups/dhakabaachelorhome
+2026-03-25 16:33:50,387 [INFO] scraper.facebook_scraper: Found 0 posts in group
+2026-03-25 16:33:50,387 [INFO] scraper.facebook_scraper: Scraping FB group: https://www.facebook.com/groups/dhakaflat
+2026-03-25 16:34:00,344 [INFO] scraper.facebook_scraper: Found 0 posts in group
+2026-03-25 16:34:00,344 [INFO] scraper.facebook_scraper: Scraping FB Marketplace: https://www.facebook.com/marketplace/dhaka/propertyrentals
+2026-03-25 16:34:09,117 [INFO] scraper.facebook_scraper: Found 24 marketplace listings
+2026-03-25 16:34:09,400 [INFO] scheduler.scheduler: Facebook scraping done — 0 new listings
+2026-03-25 16:34:09,400 [INFO] scheduler.scheduler: ✅ Scrape cycle complete — 0 new listings in 53.8s
+2026-03-25 16:39:09,400 [INFO] scheduler.scheduler: 🔄 Starting scrape cycle...
+2026-03-25 16:39:09,613 [INFO] httpx: HTTP Request: GET https://bikroy.com/en/ads/bangladesh/flats-for-rent "HTTP/1.1 404 Not Found"
+2026-03-25 16:39:09,625 [WARNING] scraper.website_scraper: Failed to fetch https://bikroy.com/en/ads/bangladesh/flats-for-rent: Client error '404 Not Found' for url 'https://bikroy.com/en/ads/bangladesh/flats-for-rent'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404
+2026-03-25 16:39:09,837 [INFO] httpx: HTTP Request: GET https://bproperty.com/en/rent/ "HTTP/1.1 301 Moved Permanently"
+2026-03-25 16:39:10,223 [INFO] httpx: HTTP Request: GET https://www.bproperty.com/en/rent/ "HTTP/1.1 308 Permanent Redirect"
+2026-03-25 16:39:10,339 [INFO] httpx: HTTP Request: GET https://www.bproperty.com/en/rent "HTTP/1.1 404 Not Found"
+2026-03-25 16:39:10,383 [WARNING] scraper.website_scraper: Failed to fetch https://bproperty.com/en/rent/: Client error '404 Not Found' for url 'https://www.bproperty.com/en/rent'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404
+2026-03-25 16:39:12,650 [WARNING] scraper.website_scraper: Failed to fetch https://lamudi.com.bd/house/rent/: [Errno -2] Name or service not known
+2026-03-25 16:39:12,651 [INFO] scheduler.scheduler: Website scraping done — 0 new listings
+2026-03-25 16:39:13,580 [INFO] scraper.facebook_scraper: Loaded existing Facebook session
+2026-03-25 16:39:14,980 [INFO] scraper.facebook_scraper: Scraping FB group: https://www.facebook.com/groups/dhakarentalhome
+2026-03-25 16:39:25,201 [INFO] scraper.facebook_scraper: Found 0 posts in group
+2026-03-25 16:39:25,201 [INFO] scraper.facebook_scraper: Scraping FB group: https://www.facebook.com/groups/rentapartmentdhaka
+2026-03-25 16:39:35,027 [INFO] scraper.facebook_scraper: Found 0 posts in group
+2026-03-25 16:39:35,028 [INFO] scraper.facebook_scraper: Scraping FB group: https://www.facebook.com/groups/dhakabaachelorhome
+2026-03-25 16:39:44,958 [INFO] scraper.facebook_scraper: Found 0 posts in group
+2026-03-25 16:39:44,959 [INFO] scraper.facebook_scraper: Scraping FB group: https://www.facebook.com/groups/dhakaflat
+2026-03-25 16:39:46,574 [INFO] scheduler.scheduler: 🔄 Starting scrape cycle...
+2026-03-25 16:39:46,797 [INFO] httpx: HTTP Request: GET https://bikroy.com/en/ads/bangladesh/flats-for-rent "HTTP/1.1 404 Not Found"
+2026-03-25 16:39:46,815 [WARNING] scraper.website_scraper: Failed to fetch https://bikroy.com/en/ads/bangladesh/flats-for-rent: Client error '404 Not Found' for url 'https://bikroy.com/en/ads/bangladesh/flats-for-rent'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404
+2026-03-25 16:39:47,015 [INFO] httpx: HTTP Request: GET https://bproperty.com/en/rent/ "HTTP/1.1 301 Moved Permanently"
+2026-03-25 16:39:47,191 [INFO] httpx: HTTP Request: GET https://www.bproperty.com/en/rent/ "HTTP/1.1 308 Permanent Redirect"
+2026-03-25 16:39:47,316 [INFO] httpx: HTTP Request: GET https://www.bproperty.com/en/rent "HTTP/1.1 404 Not Found"
+2026-03-25 16:39:47,358 [WARNING] scraper.website_scraper: Failed to fetch https://bproperty.com/en/rent/: Client error '404 Not Found' for url 'https://www.bproperty.com/en/rent'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404
+2026-03-25 16:39:48,487 [WARNING] scraper.website_scraper: Failed to fetch https://lamudi.com.bd/house/rent/: [Errno -2] Name or service not known
+2026-03-25 16:39:48,494 [INFO] scheduler.scheduler: Website scraping done — 0 new listings
+2026-03-25 16:39:49,428 [INFO] scraper.facebook_scraper: Loaded existing Facebook session
+2026-03-25 16:39:50,955 [INFO] scraper.facebook_scraper: Scraping FB group: https://www.facebook.com/groups/dhakarentalhome
+2026-03-25 16:39:54,838 [INFO] scraper.facebook_scraper: Found 0 posts in group
+2026-03-25 16:39:54,839 [INFO] scraper.facebook_scraper: Scraping FB Marketplace: https://www.facebook.com/marketplace/dhaka/propertyrentals
+2026-03-25 16:40:01,159 [INFO] scraper.facebook_scraper: Found 0 posts in group
+2026-03-25 16:40:01,160 [INFO] scraper.facebook_scraper: Scraping FB group: https://www.facebook.com/groups/rentapartmentdhaka
+2026-03-25 16:40:03,550 [INFO] scraper.facebook_scraper: Found 24 marketplace listings
+2026-03-25 16:40:03,845 [INFO] scheduler.scheduler: Facebook scraping done — 0 new listings
+2026-03-25 16:40:03,845 [INFO] scheduler.scheduler: ✅ Scrape cycle complete — 0 new listings in 54.4s
+2026-03-25 16:40:11,090 [INFO] scraper.facebook_scraper: Found 0 posts in group
+2026-03-25 16:40:11,090 [INFO] scraper.facebook_scraper: Scraping FB group: https://www.facebook.com/groups/dhakabaachelorhome
+2026-03-25 16:40:21,008 [INFO] scraper.facebook_scraper: Found 0 posts in group
+2026-03-25 16:40:21,008 [INFO] scraper.facebook_scraper: Scraping FB group: https://www.facebook.com/groups/dhakaflat
+2026-03-25 16:40:30,925 [INFO] scraper.facebook_scraper: Found 0 posts in group
+2026-03-25 16:40:30,929 [INFO] scraper.facebook_scraper: Scraping FB Marketplace: https://www.facebook.com/marketplace/dhaka/propertyrentals
+2026-03-25 16:40:40,421 [INFO] scraper.facebook_scraper: Found 24 marketplace listings
+2026-03-25 16:40:40,781 [INFO] scheduler.scheduler: Facebook scraping done — 0 new listings
+2026-03-25 16:40:40,781 [INFO] scheduler.scheduler: ✅ Scrape cycle complete — 0 new listings in 54.2s
+2026-03-25 16:45:03,846 [INFO] scheduler.scheduler: 🔄 Starting scrape cycle...
+2026-03-25 16:45:04,101 [INFO] httpx: HTTP Request: GET https://bikroy.com/en/ads/bangladesh/flats-for-rent "HTTP/1.1 404 Not Found"
+2026-03-25 16:45:04,118 [WARNING] scraper.website_scraper: Failed to fetch https://bikroy.com/en/ads/bangladesh/flats-for-rent: Client error '404 Not Found' for url 'https://bikroy.com/en/ads/bangladesh/flats-for-rent'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404
+2026-03-25 16:45:04,316 [INFO] httpx: HTTP Request: GET https://bproperty.com/en/rent/ "HTTP/1.1 301 Moved Permanently"
+2026-03-25 16:45:04,690 [INFO] httpx: HTTP Request: GET https://www.bproperty.com/en/rent/ "HTTP/1.1 308 Permanent Redirect"
+2026-03-25 16:45:04,960 [INFO] httpx: HTTP Request: GET https://www.bproperty.com/en/rent "HTTP/1.1 404 Not Found"
+2026-03-25 16:45:05,647 [WARNING] scraper.website_scraper: Failed to fetch https://bproperty.com/en/rent/: Client error '404 Not Found' for url 'https://www.bproperty.com/en/rent'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404
+2026-03-25 16:45:06,719 [WARNING] scraper.website_scraper: Failed to fetch https://lamudi.com.bd/house/rent/: [Errno -2] Name or service not known
+2026-03-25 16:45:06,721 [INFO] scheduler.scheduler: Website scraping done — 0 new listings
+2026-03-25 16:45:07,740 [INFO] scraper.facebook_scraper: Loaded existing Facebook session
+2026-03-25 16:45:09,631 [INFO] scraper.facebook_scraper: Scraping FB group: https://www.facebook.com/groups/dhakarentalhome
+2026-03-25 16:45:19,839 [INFO] scraper.facebook_scraper: Found 0 posts in group
+2026-03-25 16:45:19,840 [INFO] scraper.facebook_scraper: Scraping FB group: https://www.facebook.com/groups/rentapartmentdhaka
+2026-03-25 16:45:29,881 [INFO] scraper.facebook_scraper: Found 0 posts in group
+2026-03-25 16:45:29,881 [INFO] scraper.facebook_scraper: Scraping FB group: https://www.facebook.com/groups/dhakabaachelorhome
+2026-03-25 16:45:41,510 [INFO] scraper.facebook_scraper: Found 0 posts in group
+2026-03-25 16:45:41,510 [INFO] scraper.facebook_scraper: Scraping FB group: https://www.facebook.com/groups/dhakaflat
+2026-03-25 16:45:51,508 [INFO] scraper.facebook_scraper: Found 0 posts in group
+2026-03-25 16:45:51,508 [INFO] scraper.facebook_scraper: Scraping FB Marketplace: https://www.facebook.com/marketplace/dhaka/propertyrentals
+2026-03-25 16:46:00,295 [INFO] scraper.facebook_scraper: Found 24 marketplace listings
+2026-03-25 16:46:00,648 [INFO] scheduler.scheduler: Facebook scraping done — 0 new listings
+2026-03-25 16:46:00,649 [INFO] scheduler.scheduler: ✅ Scrape cycle complete — 0 new listings in 56.8s
+2026-03-25 16:51:00,649 [INFO] scheduler.scheduler: 🔄 Starting scrape cycle...
+2026-03-25 16:51:00,860 [INFO] httpx: HTTP Request: GET https://bikroy.com/en/ads/bangladesh/flats-for-rent "HTTP/1.1 404 Not Found"
+2026-03-25 16:51:00,874 [WARNING] scraper.website_scraper: Failed to fetch https://bikroy.com/en/ads/bangladesh/flats-for-rent: Client error '404 Not Found' for url 'https://bikroy.com/en/ads/bangladesh/flats-for-rent'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404
+2026-03-25 16:51:01,093 [INFO] httpx: HTTP Request: GET https://bproperty.com/en/rent/ "HTTP/1.1 301 Moved Permanently"
+2026-03-25 16:51:01,272 [INFO] httpx: HTTP Request: GET https://www.bproperty.com/en/rent/ "HTTP/1.1 308 Permanent Redirect"
+2026-03-25 16:51:01,394 [INFO] httpx: HTTP Request: GET https://www.bproperty.com/en/rent "HTTP/1.1 404 Not Found"
+2026-03-25 16:51:01,436 [WARNING] scraper.website_scraper: Failed to fetch https://bproperty.com/en/rent/: Client error '404 Not Found' for url 'https://www.bproperty.com/en/rent'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404
+2026-03-25 16:51:02,604 [WARNING] scraper.website_scraper: Failed to fetch https://lamudi.com.bd/house/rent/: [Errno -2] Name or service not known
+2026-03-25 16:51:02,605 [INFO] scheduler.scheduler: Website scraping done — 0 new listings
+2026-03-25 16:51:03,606 [INFO] scraper.facebook_scraper: Loaded existing Facebook session
+2026-03-25 16:51:04,872 [INFO] scraper.facebook_scraper: Scraping FB group: https://www.facebook.com/groups/dhakarentalhome
+2026-03-25 16:51:15,113 [INFO] scraper.facebook_scraper: Found 0 posts in group
+2026-03-25 16:51:15,114 [INFO] scraper.facebook_scraper: Scraping FB group: https://www.facebook.com/groups/rentapartmentdhaka
+2026-03-25 16:51:25,517 [INFO] scraper.facebook_scraper: Found 0 posts in group
+2026-03-25 16:51:25,517 [INFO] scraper.facebook_scraper: Scraping FB group: https://www.facebook.com/groups/dhakabaachelorhome
+2026-03-25 16:51:35,447 [INFO] scraper.facebook_scraper: Found 0 posts in group
+2026-03-25 16:51:35,447 [INFO] scraper.facebook_scraper: Scraping FB group: https://www.facebook.com/groups/dhakaflat
+2026-03-25 16:51:45,402 [INFO] scraper.facebook_scraper: Found 0 posts in group
+2026-03-25 16:51:45,403 [INFO] scraper.facebook_scraper: Scraping FB Marketplace: https://www.facebook.com/marketplace/dhaka/propertyrentals
+2026-03-25 16:51:54,392 [INFO] scraper.facebook_scraper: Found 24 marketplace listings
+2026-03-25 16:51:54,728 [INFO] scheduler.scheduler: Facebook scraping done — 0 new listings
+2026-03-25 16:51:54,728 [INFO] scheduler.scheduler: ✅ Scrape cycle complete — 0 new listings in 54.1s
+2026-03-25 16:52:15,976 [INFO] scheduler.scheduler: 🔄 Starting scrape cycle...
+2026-03-25 16:52:16,156 [INFO] httpx: HTTP Request: GET https://bikroy.com/en/ads/bangladesh/flats-for-rent "HTTP/1.1 404 Not Found"
+2026-03-25 16:52:16,172 [WARNING] scraper.website_scraper: Failed to fetch https://bikroy.com/en/ads/bangladesh/flats-for-rent: Client error '404 Not Found' for url 'https://bikroy.com/en/ads/bangladesh/flats-for-rent'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404
+2026-03-25 16:52:16,417 [INFO] httpx: HTTP Request: GET https://bproperty.com/en/rent/ "HTTP/1.1 301 Moved Permanently"
+2026-03-25 16:52:16,655 [INFO] httpx: HTTP Request: GET https://www.bproperty.com/en/rent/ "HTTP/1.1 308 Permanent Redirect"
+2026-03-25 16:52:16,783 [INFO] httpx: HTTP Request: GET https://www.bproperty.com/en/rent "HTTP/1.1 404 Not Found"
+2026-03-25 16:52:16,825 [WARNING] scraper.website_scraper: Failed to fetch https://bproperty.com/en/rent/: Client error '404 Not Found' for url 'https://www.bproperty.com/en/rent'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404
+2026-03-25 16:52:17,978 [WARNING] scraper.website_scraper: Failed to fetch https://lamudi.com.bd/house/rent/: [Errno -2] Name or service not known
+2026-03-25 16:52:17,979 [INFO] scheduler.scheduler: Website scraping done — 0 new listings
+2026-03-25 16:52:19,098 [INFO] scraper.facebook_scraper: Loaded existing Facebook session
+2026-03-25 16:52:20,391 [INFO] scraper.facebook_scraper: Scraping FB group: https://www.facebook.com/groups/dhakarentalhome
+2026-03-25 16:52:30,533 [INFO] scraper.facebook_scraper: Found 0 posts in group
+2026-03-25 16:52:30,533 [INFO] scraper.facebook_scraper: Scraping FB group: https://www.facebook.com/groups/rentapartmentdhaka
+2026-03-25 16:52:40,301 [INFO] scraper.facebook_scraper: Found 0 posts in group
+2026-03-25 16:52:40,301 [INFO] scraper.facebook_scraper: Scraping FB group: https://www.facebook.com/groups/dhakabaachelorhome
+2026-03-25 16:52:49,857 [INFO] scraper.facebook_scraper: Found 0 posts in group
+2026-03-25 16:52:49,858 [INFO] scraper.facebook_scraper: Scraping FB group: https://www.facebook.com/groups/dhakaflat
+2026-03-25 16:53:01,367 [INFO] scraper.facebook_scraper: Found 3 posts in group
+2026-03-25 16:53:01,408 [INFO] scraper.facebook_scraper: Scraping FB Marketplace: https://www.facebook.com/marketplace/dhaka/propertyrentals
+2026-03-25 16:53:20,043 [INFO] scraper.facebook_scraper: Found 24 marketplace listings
+2026-03-25 16:53:20,411 [INFO] scheduler.scheduler: Facebook scraping done — 0 new listings
+2026-03-25 16:53:20,411 [INFO] scheduler.scheduler: ✅ Scrape cycle complete — 0 new listings in 64.4s
+2026-03-25 16:56:54,729 [INFO] scheduler.scheduler: 🔄 Starting scrape cycle...
+2026-03-25 16:56:55,191 [INFO] httpx: HTTP Request: GET https://bikroy.com/en/ads/bangladesh/flats-for-rent "HTTP/1.1 404 Not Found"
+2026-03-25 16:56:55,456 [WARNING] scraper.website_scraper: Failed to fetch https://bikroy.com/en/ads/bangladesh/flats-for-rent: Client error '404 Not Found' for url 'https://bikroy.com/en/ads/bangladesh/flats-for-rent'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404
+2026-03-25 16:56:55,972 [INFO] httpx: HTTP Request: GET https://bproperty.com/en/rent/ "HTTP/1.1 301 Moved Permanently"
+2026-03-25 16:56:56,289 [INFO] httpx: HTTP Request: GET https://www.bproperty.com/en/rent/ "HTTP/1.1 308 Permanent Redirect"
+2026-03-25 16:56:56,506 [INFO] httpx: HTTP Request: GET https://www.bproperty.com/en/rent "HTTP/1.1 404 Not Found"
+2026-03-25 16:56:56,605 [WARNING] scraper.website_scraper: Failed to fetch https://bproperty.com/en/rent/: Client error '404 Not Found' for url 'https://www.bproperty.com/en/rent'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404
+2026-03-25 16:56:57,754 [WARNING] scraper.website_scraper: Failed to fetch https://lamudi.com.bd/house/rent/: [Errno -2] Name or service not known
+2026-03-25 16:56:57,756 [INFO] scheduler.scheduler: Website scraping done — 0 new listings
+2026-03-25 16:56:59,161 [INFO] scraper.facebook_scraper: Loaded existing Facebook session
+2026-03-25 16:57:01,966 [INFO] scraper.facebook_scraper: Scraping FB group: https://www.facebook.com/groups/dhakarentalhome
+2026-03-25 16:57:12,469 [INFO] scraper.facebook_scraper: Found 0 posts in group
+2026-03-25 16:57:12,469 [INFO] scraper.facebook_scraper: Scraping FB group: https://www.facebook.com/groups/rentapartmentdhaka
+2026-03-25 16:57:23,024 [INFO] scraper.facebook_scraper: Found 0 posts in group
+2026-03-25 16:57:23,024 [INFO] scraper.facebook_scraper: Scraping FB group: https://www.facebook.com/groups/dhakabaachelorhome
+2026-03-25 16:57:33,419 [INFO] scraper.facebook_scraper: Found 0 posts in group
+2026-03-25 16:57:33,420 [INFO] scraper.facebook_scraper: Scraping FB group: https://www.facebook.com/groups/dhakaflat
+2026-03-25 16:57:43,512 [INFO] scraper.facebook_scraper: Found 0 posts in group
+2026-03-25 16:57:43,512 [INFO] scraper.facebook_scraper: Scraping FB Marketplace: https://www.facebook.com/marketplace/dhaka/propertyrentals
+2026-03-25 16:57:53,758 [INFO] scraper.facebook_scraper: Found 24 marketplace listings
+2026-03-25 16:57:54,097 [INFO] scheduler.scheduler: Facebook scraping done — 0 new listings
+2026-03-25 16:57:54,097 [INFO] scheduler.scheduler: ✅ Scrape cycle complete — 0 new listings in 59.4s
+2026-03-25 17:01:54,644 [INFO] scheduler.scheduler: 🔄 Starting scrape cycle...
+2026-03-25 17:01:54,844 [INFO] httpx: HTTP Request: GET https://bikroy.com/en/ads/bangladesh/flats-for-rent "HTTP/1.1 404 Not Found"
+2026-03-25 17:01:54,859 [WARNING] scraper.website_scraper: Failed to fetch https://bikroy.com/en/ads/bangladesh/flats-for-rent: Client error '404 Not Found' for url 'https://bikroy.com/en/ads/bangladesh/flats-for-rent'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404
+2026-03-25 17:01:55,046 [INFO] httpx: HTTP Request: GET https://bproperty.com/en/rent/ "HTTP/1.1 301 Moved Permanently"
+2026-03-25 17:01:55,240 [INFO] httpx: HTTP Request: GET https://www.bproperty.com/en/rent/ "HTTP/1.1 308 Permanent Redirect"
+2026-03-25 17:01:55,361 [INFO] httpx: HTTP Request: GET https://www.bproperty.com/en/rent "HTTP/1.1 404 Not Found"
+2026-03-25 17:01:55,404 [WARNING] scraper.website_scraper: Failed to fetch https://bproperty.com/en/rent/: Client error '404 Not Found' for url 'https://www.bproperty.com/en/rent'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404
+2026-03-25 17:01:57,947 [WARNING] scraper.website_scraper: Failed to fetch https://lamudi.com.bd/house/rent/: [Errno -2] Name or service not known
+2026-03-25 17:01:57,948 [INFO] scheduler.scheduler: Website scraping done — 0 new listings
+2026-03-25 17:01:58,987 [INFO] scraper.facebook_scraper: Loaded existing Facebook session
+2026-03-25 17:02:00,196 [INFO] scraper.facebook_scraper: Scraping FB group: https://www.facebook.com/groups/dhakarentalhome
+2026-03-25 17:02:10,498 [INFO] scraper.facebook_scraper: Found 0 posts in group
+2026-03-25 17:02:10,498 [INFO] scraper.facebook_scraper: Scraping FB group: https://www.facebook.com/groups/rentapartmentdhaka
+2026-03-25 17:02:20,491 [INFO] scraper.facebook_scraper: Found 0 posts in group
+2026-03-25 17:02:20,491 [INFO] scraper.facebook_scraper: Scraping FB group: https://www.facebook.com/groups/dhakabaachelorhome
+2026-03-25 17:02:29,828 [INFO] scheduler.scheduler: 🔄 Starting scrape cycle...
+2026-03-25 17:02:30,115 [INFO] httpx: HTTP Request: GET https://bikroy.com/en/ads/bangladesh/flats-for-rent "HTTP/1.1 404 Not Found"
+2026-03-25 17:02:30,128 [WARNING] scraper.website_scraper: Failed to fetch https://bikroy.com/en/ads/bangladesh/flats-for-rent: Client error '404 Not Found' for url 'https://bikroy.com/en/ads/bangladesh/flats-for-rent'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404
+2026-03-25 17:02:30,322 [INFO] httpx: HTTP Request: GET https://bproperty.com/en/rent/ "HTTP/1.1 301 Moved Permanently"
+2026-03-25 17:02:30,524 [INFO] httpx: HTTP Request: GET https://www.bproperty.com/en/rent/ "HTTP/1.1 308 Permanent Redirect"
+2026-03-25 17:02:30,585 [INFO] scraper.facebook_scraper: Found 0 posts in group
+2026-03-25 17:02:30,585 [INFO] scraper.facebook_scraper: Scraping FB group: https://www.facebook.com/groups/dhakaflat
+2026-03-25 17:02:30,668 [INFO] httpx: HTTP Request: GET https://www.bproperty.com/en/rent "HTTP/1.1 404 Not Found"
+2026-03-25 17:02:30,717 [WARNING] scraper.website_scraper: Failed to fetch https://bproperty.com/en/rent/: Client error '404 Not Found' for url 'https://www.bproperty.com/en/rent'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404
+2026-03-25 17:02:31,885 [WARNING] scraper.website_scraper: Failed to fetch https://lamudi.com.bd/house/rent/: [Errno -2] Name or service not known
+2026-03-25 17:02:31,886 [INFO] scheduler.scheduler: Website scraping done — 0 new listings
+2026-03-25 17:02:32,986 [INFO] scraper.facebook_scraper: Loaded existing Facebook session
+2026-03-25 17:02:34,219 [INFO] scraper.facebook_scraper: Scraping FB group: https://www.facebook.com/groups/dhakarentalhome
+2026-03-25 17:02:40,462 [INFO] scraper.facebook_scraper: Found 0 posts in group
+2026-03-25 17:02:40,462 [INFO] scraper.facebook_scraper: Scraping FB Marketplace: https://www.facebook.com/marketplace/dhaka/propertyrentals
+2026-03-25 17:02:44,462 [INFO] scraper.facebook_scraper: Found 0 posts in group
+2026-03-25 17:02:44,463 [INFO] scraper.facebook_scraper: Scraping FB group: https://www.facebook.com/groups/rentapartmentdhaka
+2026-03-25 17:02:50,305 [INFO] scraper.facebook_scraper: Found 24 marketplace listings
+2026-03-25 17:02:50,573 [INFO] scheduler.scheduler: Facebook scraping done — 0 new listings
+2026-03-25 17:02:50,574 [INFO] scheduler.scheduler: ✅ Scrape cycle complete — 0 new listings in 55.9s
+2026-03-25 17:02:54,098 [INFO] scheduler.scheduler: 🔄 Starting scrape cycle...
+2026-03-25 17:02:54,399 [INFO] httpx: HTTP Request: GET https://bikroy.com/en/ads/bangladesh/flats-for-rent "HTTP/1.1 404 Not Found"
+2026-03-25 17:02:54,558 [WARNING] scraper.website_scraper: Failed to fetch https://bikroy.com/en/ads/bangladesh/flats-for-rent: Client error '404 Not Found' for url 'https://bikroy.com/en/ads/bangladesh/flats-for-rent'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404
+2026-03-25 17:02:54,673 [INFO] scraper.facebook_scraper: Found 0 posts in group
+2026-03-25 17:02:54,673 [INFO] scraper.facebook_scraper: Scraping FB group: https://www.facebook.com/groups/dhakabaachelorhome
+2026-03-25 17:02:54,871 [INFO] httpx: HTTP Request: GET https://bproperty.com/en/rent/ "HTTP/1.1 301 Moved Permanently"
+2026-03-25 17:02:55,055 [INFO] httpx: HTTP Request: GET https://www.bproperty.com/en/rent/ "HTTP/1.1 308 Permanent Redirect"
+2026-03-25 17:02:55,175 [INFO] httpx: HTTP Request: GET https://www.bproperty.com/en/rent "HTTP/1.1 404 Not Found"
+2026-03-25 17:02:55,248 [WARNING] scraper.website_scraper: Failed to fetch https://bproperty.com/en/rent/: Client error '404 Not Found' for url 'https://www.bproperty.com/en/rent'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404
+2026-03-25 17:02:56,309 [WARNING] scraper.website_scraper: Failed to fetch https://lamudi.com.bd/house/rent/: [Errno -2] Name or service not known
+2026-03-25 17:02:56,314 [INFO] scheduler.scheduler: Website scraping done — 0 new listings
+2026-03-25 17:02:57,376 [INFO] scraper.facebook_scraper: Loaded existing Facebook session
+2026-03-25 17:03:00,970 [INFO] scraper.facebook_scraper: Scraping FB group: https://www.facebook.com/groups/dhakarentalhome
+2026-03-25 17:03:04,678 [INFO] scraper.facebook_scraper: Found 0 posts in group
+2026-03-25 17:03:04,678 [INFO] scraper.facebook_scraper: Scraping FB group: https://www.facebook.com/groups/dhakaflat
+2026-03-25 17:03:11,859 [INFO] scraper.facebook_scraper: Found 0 posts in group
+2026-03-25 17:03:11,860 [INFO] scraper.facebook_scraper: Scraping FB group: https://www.facebook.com/groups/rentapartmentdhaka
+2026-03-25 17:03:14,674 [INFO] scraper.facebook_scraper: Found 0 posts in group
+2026-03-25 17:03:14,674 [INFO] scraper.facebook_scraper: Scraping FB Marketplace: https://www.facebook.com/marketplace/dhaka/propertyrentals
+2026-03-25 17:03:22,009 [INFO] scraper.facebook_scraper: Found 0 posts in group
+2026-03-25 17:03:22,009 [INFO] scraper.facebook_scraper: Scraping FB group: https://www.facebook.com/groups/dhakabaachelorhome
+2026-03-25 17:03:23,495 [INFO] scraper.facebook_scraper: Found 24 marketplace listings
+2026-03-25 17:03:24,019 [INFO] scheduler.scheduler: Facebook scraping done — 0 new listings
+2026-03-25 17:03:24,019 [INFO] scheduler.scheduler: ✅ Scrape cycle complete — 0 new listings in 54.2s
+2026-03-25 17:03:32,347 [INFO] scraper.facebook_scraper: Found 0 posts in group
+2026-03-25 17:03:32,347 [INFO] scraper.facebook_scraper: Scraping FB group: https://www.facebook.com/groups/dhakaflat
+2026-03-25 17:03:42,929 [INFO] scraper.facebook_scraper: Found 0 posts in group
+2026-03-25 17:03:42,929 [INFO] scraper.facebook_scraper: Scraping FB Marketplace: https://www.facebook.com/marketplace/dhaka/propertyrentals
+2026-03-25 17:03:49,074 [INFO] scheduler.scheduler: Scheduler stopped
+2026-03-25 17:03:49,074 [INFO] main: 🛑 System shutdown complete
+2026-03-25 17:03:49,078 [ERROR] scheduler.scheduler: Scrape cycle error: BrowserContext.storage_state: unable to perform operation on <WriteUnixTransport closed=True reading=False 0x75586136adc0>; the handler is closed
+Traceback (most recent call last):
+  File "/home/mostasim/python/dhaka-rental-system/scheduler/scheduler.py", line 160, in start_scheduler
+    await scrape_cycle()
+  File "/home/mostasim/python/dhaka-rental-system/scheduler/scheduler.py", line 142, in scrape_cycle
+    facebook_new = await run_facebook_scraping()
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mostasim/python/dhaka-rental-system/scheduler/scheduler.py", line 100, in run_facebook_scraping
+    async with FacebookScraper() as scraper:
+  File "/home/mostasim/python/dhaka-rental-system/scraper/facebook_scraper.py", line 58, in __aexit__
+    storage = await self.context.storage_state()
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mostasim/python/dhaka-rental-system/venv/lib/python3.12/site-packages/playwright/async_api/_generated.py", line 13024, in storage_state
+    return mapping.from_impl(await self._impl_obj.storage_state(path=path))
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mostasim/python/dhaka-rental-system/venv/lib/python3.12/site-packages/playwright/_impl/_browser_context.py", line 550, in storage_state
+    result = await self._channel.send_return_as_dict("storageState")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mostasim/python/dhaka-rental-system/venv/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 64, in send_return_as_dict
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mostasim/python/dhaka-rental-system/venv/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 514, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+RuntimeError: BrowserContext.storage_state: unable to perform operation on <WriteUnixTransport closed=True reading=False 0x75586136adc0>; the handler is closed
+2026-03-25 17:03:58,456 [ERROR] asyncio: Future exception was never retrieved
+future: <Future finished exception=Exception('Connection closed while reading from the driver')>
+Exception: Connection closed while reading from the driver

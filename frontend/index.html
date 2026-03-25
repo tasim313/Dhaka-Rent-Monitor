@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Dhaka Rental Monitor</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@400;500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --bg: #0a0c10;
+  --surface: #111418;
+  --surface2: #181c22;
+  --border: #1e2430;
+  --accent: #f97316;
+  --accent2: #22d3ee;
+  --green: #22c55e;
+  --red: #ef4444;
+  --yellow: #eab308;
+  --text: #e8eaf0;
+  --muted: #6b7280;
+  --mono: 'DM Mono', monospace;
+  --sans: 'DM Sans', sans-serif;
+  --display: 'Syne', sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 14px;
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+/* ── Layout ── */
+.shell { display: flex; min-height: 100vh; }
+
+.sidebar {
+  width: 230px;
+  flex-shrink: 0;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0; bottom: 0; left: 0;
+  overflow-y: auto;
+  z-index: 10;
+}
+
+.main { margin-left: 230px; flex: 1; display: flex; flex-direction: column; min-height: 100vh; }
+
+/* ── Sidebar ── */
+.logo {
+  padding: 22px 20px 18px;
+  border-bottom: 1px solid var(--border);
+}
+.logo-mark {
+  font-family: var(--display);
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  line-height: 1.1;
+}
+.logo-mark span { color: var(--accent); }
+.logo-sub { font-size: 10px; color: var(--muted); letter-spacing: 2px; text-transform: uppercase; margin-top: 2px; }
+
+.nav { padding: 12px 0; flex: 1; }
+.nav-section { padding: 10px 20px 4px; font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); }
+.nav-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 20px;
+  cursor: pointer;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 400;
+  transition: all 0.15s;
+  border-left: 2px solid transparent;
+}
+.nav-item:hover { color: var(--text); background: rgba(255,255,255,0.03); }
+.nav-item.active { color: var(--accent); border-left-color: var(--accent); background: rgba(249,115,22,0.07); }
+.nav-item .icon { font-size: 15px; width: 18px; text-align: center; }
+
+.sidebar-stats {
+  padding: 16px;
+  border-top: 1px solid var(--border);
+  display: flex; flex-direction: column; gap: 8px;
+}
+.stat-chip {
+  display: flex; justify-content: space-between; align-items: center;
+  background: var(--surface2);
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+}
+.stat-chip .val { font-family: var(--mono); font-weight: 500; color: var(--accent); font-size: 16px; }
+
+/* ── Topbar ── */
+.topbar {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 0 28px;
+  height: 56px;
+  display: flex; align-items: center; justify-content: space-between;
+  position: sticky; top: 0; z-index: 5;
+}
+.topbar-title { font-family: var(--display); font-size: 18px; font-weight: 700; }
+.topbar-actions { display: flex; gap: 10px; align-items: center; }
+
+.btn {
+  padding: 7px 16px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 500;
+  transition: all 0.15s;
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.btn-primary { background: var(--accent); color: #fff; }
+.btn-primary:hover { background: #ea6b00; }
+.btn-ghost { background: transparent; color: var(--muted); border: 1px solid var(--border); }
+.btn-ghost:hover { color: var(--text); border-color: var(--muted); }
+.btn-sm { padding: 5px 11px; font-size: 12px; }
+.btn-success { background: var(--green); color: #fff; }
+.btn-success:hover { background: #16a34a; }
+
+/* ── Content ── */
+.content { padding: 24px 28px; flex: 1; }
+
+/* ── Filters bar ── */
+.filters-bar {
+  display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-end;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin-bottom: 20px;
+}
+.filter-group { display: flex; flex-direction: column; gap: 4px; }
+.filter-group label { font-size: 10px; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
+.filter-group input, .filter-group select {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 13px;
+  padding: 6px 10px;
+  outline: none;
+  min-width: 120px;
+}
+.filter-group input:focus, .filter-group select:focus { border-color: var(--accent); }
+
+/* ── Stats row ── */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 20px;
+}
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px 20px;
+  position: relative;
+  overflow: hidden;
+}
+.stat-card::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--accent);
+}
+.stat-card.green::after { background: var(--green); }
+.stat-card.cyan::after { background: var(--accent2); }
+.stat-card.yellow::after { background: var(--yellow); }
+.stat-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 1.5px; }
+.stat-val { font-family: var(--display); font-size: 32px; font-weight: 800; margin: 4px 0 0; line-height: 1; }
+
+/* ── Table ── */
+.table-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.table-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border);
+}
+.table-header h3 { font-family: var(--display); font-size: 15px; font-weight: 700; }
+
+table { width: 100%; border-collapse: collapse; }
+th {
+  padding: 10px 14px;
+  text-align: left;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--muted);
+  border-bottom: 1px solid var(--border);
+  background: var(--surface2);
+  font-weight: 500;
+}
+td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+  font-size: 13px;
+}
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: rgba(255,255,255,0.02); }
+tr.urgent td { background: rgba(249,115,22,0.04); }
+
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+.badge-green { background: rgba(34,197,94,0.15); color: var(--green); }
+.badge-red { background: rgba(239,68,68,0.15); color: var(--red); }
+.badge-orange { background: rgba(249,115,22,0.15); color: var(--accent); }
+.badge-cyan { background: rgba(34,211,238,0.15); color: var(--accent2); }
+.badge-muted { background: rgba(107,114,128,0.15); color: var(--muted); }
+
+.rent-val { font-family: var(--mono); font-weight: 500; color: var(--accent); font-size: 13px; }
+.location-val { font-weight: 500; }
+.phone-val { font-family: var(--mono); font-size: 12px; color: var(--accent2); }
+
+.score-bar {
+  display: flex; align-items: center; gap: 6px;
+}
+.score-fill {
+  height: 4px;
+  width: 60px;
+  background: var(--border);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.score-fill-inner {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--yellow));
+  border-radius: 2px;
+  transition: width 0.3s;
+}
+
+.img-thumb {
+  width: 44px;
+  height: 44px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  cursor: pointer;
+}
+.img-count { font-size: 10px; color: var(--muted); }
+
+.action-btns { display: flex; gap: 5px; }
+
+/* ── Pagination ── */
+.pagination {
+  display: flex; align-items: center; gap: 8px; justify-content: flex-end;
+  padding: 14px 20px;
+  border-top: 1px solid var(--border);
+}
+.page-btn {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  padding: 5px 11px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 12px;
+  transition: all 0.15s;
+}
+.page-btn:hover, .page-btn.active { border-color: var(--accent); color: var(--accent); }
+.page-info { font-size: 12px; color: var(--muted); }
+
+/* ── Modal ── */
+.modal-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.75);
+  backdrop-filter: blur(4px);
+  z-index: 100;
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.2s;
+}
+.modal-overlay.open { opacity: 1; pointer-events: all; }
+.modal {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  width: 700px;
+  max-width: 95vw;
+  max-height: 90vh;
+  overflow-y: auto;
+  transform: translateY(20px);
+  transition: transform 0.2s;
+}
+.modal-overlay.open .modal { transform: translateY(0); }
+.modal-header {
+  padding: 20px 24px 16px;
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  position: sticky; top: 0;
+  background: var(--surface);
+  z-index: 2;
+}
+.modal-header h2 { font-family: var(--display); font-size: 18px; font-weight: 700; }
+.modal-close { background: none; border: none; color: var(--muted); cursor: pointer; font-size: 20px; padding: 2px 6px; }
+.modal-body { padding: 20px 24px; }
+
+.detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 18px; }
+.detail-item label { font-size: 10px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--muted); display: block; margin-bottom: 3px; }
+.detail-item .val { font-size: 14px; font-weight: 500; }
+.detail-item .val.money { font-family: var(--mono); color: var(--accent); font-size: 22px; font-weight: 600; }
+
+.image-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.gallery-img {
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+.gallery-img:hover { transform: scale(1.03); }
+
+.description-box {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--text);
+  max-height: 150px;
+  overflow-y: auto;
+  margin-bottom: 14px;
+}
+
+.notes-input {
+  width: 100%;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 13px;
+  padding: 10px;
+  resize: vertical;
+  min-height: 70px;
+  outline: none;
+}
+.notes-input:focus { border-color: var(--accent); }
+
+/* ── Submit form ── */
+.form-section { margin-bottom: 24px; }
+.form-section h3 {
+  font-family: var(--display);
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.form-field { display: flex; flex-direction: column; gap: 5px; }
+.form-field.full { grid-column: 1/-1; }
+.form-field label { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); }
+.form-field input, .form-field select, .form-field textarea {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 13px;
+  padding: 8px 11px;
+  outline: none;
+}
+.form-field input:focus, .form-field select:focus, .form-field textarea:focus { border-color: var(--accent); }
+.form-field textarea { resize: vertical; min-height: 80px; }
+
+.upload-zone {
+  border: 2px dashed var(--border);
+  border-radius: 10px;
+  padding: 28px;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.2s;
+  color: var(--muted);
+}
+.upload-zone:hover, .upload-zone.drag { border-color: var(--accent); color: var(--text); }
+.upload-zone input { display: none; }
+.upload-previews { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.upload-preview-img { width: 70px; height: 70px; object-fit: cover; border-radius: 6px; border: 1px solid var(--border); }
+
+/* ── Tabs ── */
+.tabs { display: flex; gap: 2px; border-bottom: 1px solid var(--border); margin-bottom: 20px; }
+.tab {
+  padding: 10px 18px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+  border-bottom: 2px solid transparent;
+  transition: all 0.15s;
+  margin-bottom: -1px;
+}
+.tab:hover { color: var(--text); }
+.tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+/* ── Toast ── */
+.toast-container { position: fixed; bottom: 24px; right: 24px; z-index: 1000; display: flex; flex-direction: column; gap: 8px; }
+.toast {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 18px;
+  font-size: 13px;
+  display: flex; align-items: center; gap: 10px;
+  animation: toastIn 0.3s ease;
+  min-width: 240px;
+}
+.toast.success { border-left: 3px solid var(--green); }
+.toast.error { border-left: 3px solid var(--red); }
+@keyframes toastIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+/* ── Empty state ── */
+.empty-state {
+  padding: 60px 20px;
+  text-align: center;
+  color: var(--muted);
+}
+.empty-state .icon { font-size: 48px; margin-bottom: 12px; opacity: 0.4; }
+.empty-state p { font-size: 15px; }
+
+/* ── Loading ── */
+.loading { display: flex; align-items: center; justify-content: center; padding: 60px; gap: 12px; color: var(--muted); }
+.spinner {
+  width: 20px; height: 20px;
+  border: 2px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  .sidebar { display: none; }
+  .main { margin-left: 0; }
+  .stats-row { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="shell">
+
+<!-- Sidebar -->
+<aside class="sidebar">
+  <div class="logo">
+    <div class="logo-mark">Dhaka<span>Rent</span></div>
+    <div class="logo-sub">Monitor v1.0</div>
+  </div>
+  <nav class="nav">
+    <div class="nav-section">Main</div>
+    <div class="nav-item active" onclick="showTab('listings')">
+      <span class="icon">🏠</span> All Listings
+    </div>
+    <div class="nav-item" onclick="showTab('submit')">
+      <span class="icon">➕</span> Submit Listing
+    </div>
+    <div class="nav-item" onclick="showTab('filters')">
+      <span class="icon">🔔</span> Alert Filters
+    </div>
+    <div class="nav-section">System</div>
+    <div class="nav-item" id="nav-scrape" onclick="triggerScrape()">
+      <span class="icon">🔄</span> Trigger Scrape
+    </div>
+  </nav>
+  <div class="sidebar-stats" id="sidebar-stats">
+    <div class="stat-chip"><span>Total</span><span class="val" id="s-total">—</span></div>
+    <div class="stat-chip"><span>Today</span><span class="val" id="s-today">—</span></div>
+    <div class="stat-chip"><span>Urgent</span><span class="val" id="s-urgent" style="color:var(--yellow)">—</span></div>
+  </div>
+</aside>
+
+<!-- Main -->
+<div class="main">
+
+  <!-- Topbar -->
+  <header class="topbar">
+    <div class="topbar-title" id="page-title">All Listings</div>
+    <div class="topbar-actions">
+      <button class="btn btn-ghost btn-sm" onclick="loadListings()">↻ Refresh</button>
+    </div>
+  </header>
+
+  <!-- Content -->
+  <div class="content">
+
+    <!-- TAB: Listings -->
+    <div id="tab-listings">
+      <!-- Stats -->
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-label">Total Listings</div>
+          <div class="stat-val" id="stat-total">—</div>
+        </div>
+        <div class="stat-card green">
+          <div class="stat-label">New Today</div>
+          <div class="stat-val" id="stat-today" style="color:var(--green)">—</div>
+        </div>
+        <div class="stat-card yellow">
+          <div class="stat-label">Urgent</div>
+          <div class="stat-val" id="stat-urgent" style="color:var(--yellow)">—</div>
+        </div>
+        <div class="stat-card cyan">
+          <div class="stat-label">Sources</div>
+          <div class="stat-val" id="stat-sources" style="color:var(--accent2)">—</div>
+        </div>
+      </div>
+
+      <!-- Filters -->
+      <div class="filters-bar">
+        <div class="filter-group">
+          <label>Location</label>
+          <input type="text" id="f-location" placeholder="e.g. Gulshan" oninput="debounceLoad()"/>
+        </div>
+        <div class="filter-group">
+          <label>Min Rent</label>
+          <input type="number" id="f-min" placeholder="5000" oninput="debounceLoad()"/>
+        </div>
+        <div class="filter-group">
+          <label>Max Rent</label>
+          <input type="number" id="f-max" placeholder="50000" oninput="debounceLoad()"/>
+        </div>
+        <div class="filter-group">
+          <label>Rooms</label>
+          <input type="number" id="f-rooms" placeholder="2" min="1" max="10" oninput="debounceLoad()"/>
+        </div>
+        <div class="filter-group">
+          <label>Bachelor</label>
+          <select id="f-bachelor" onchange="loadListings()">
+            <option value="">Any</option>
+            <option value="true">Allowed</option>
+            <option value="false">Not allowed</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>Source</label>
+          <select id="f-source" onchange="loadListings()">
+            <option value="">All</option>
+            <option value="facebook_group">Facebook Group</option>
+            <option value="facebook_marketplace">Marketplace</option>
+            <option value="website">Website</option>
+            <option value="user">User Submit</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>Sort</label>
+          <select id="f-sort" onchange="loadListings()">
+            <option value="priority">Priority</option>
+            <option value="newest">Newest</option>
+            <option value="rent_asc">Rent ↑</option>
+            <option value="rent_desc">Rent ↓</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>Search</label>
+          <input type="text" id="f-search" placeholder="keyword…" oninput="debounceLoad()"/>
+        </div>
+        <button class="btn btn-ghost btn-sm" onclick="clearFilters()">✕ Clear</button>
+      </div>
+
+      <!-- Table -->
+      <div class="table-wrap">
+        <div class="table-header">
+          <h3>Listings</h3>
+          <span id="result-count" style="font-size:12px;color:var(--muted)"></span>
+        </div>
+        <div id="listings-body">
+          <div class="loading"><div class="spinner"></div>Loading…</div>
+        </div>
+        <div class="pagination" id="pagination"></div>
+      </div>
+    </div>
+
+    <!-- TAB: Submit -->
+    <div id="tab-submit" style="display:none">
+      <div class="table-wrap" style="max-width:700px">
+        <div class="modal-header" style="position:static;border-radius:12px 12px 0 0">
+          <h2>Submit a Rental Listing</h2>
+        </div>
+        <div class="modal-body">
+          <form id="submit-form" enctype="multipart/form-data">
+            <div class="form-section">
+              <h3>Pricing & Location</h3>
+              <div class="form-grid">
+                <div class="form-field"><label>Rent (BDT/month)</label><input type="number" name="rent" placeholder="15000"/></div>
+                <div class="form-field"><label>Location</label><input type="text" name="location" placeholder="Dhanmondi"/></div>
+                <div class="form-field"><label>Rooms</label><input type="number" name="rooms" placeholder="2" min="1"/></div>
+                <div class="form-field"><label>Flat Size (sqft)</label><input type="number" name="flat_size" placeholder="800"/></div>
+              </div>
+            </div>
+            <div class="form-section">
+              <h3>Utilities</h3>
+              <div class="form-grid">
+                <div class="form-field"><label>Gas</label>
+                  <select name="gas"><option value="">Unknown</option><option value="included">Included</option><option value="separate">Separate</option><option value="no">No Gas</option></select></div>
+                <div class="form-field"><label>Electricity</label>
+                  <select name="electricity"><option value="">Unknown</option><option value="included">Included</option><option value="separate">Separate</option></select></div>
+                <div class="form-field"><label>Water</label>
+                  <select name="water"><option value="">Unknown</option><option value="included">Included</option><option value="separate">Separate</option></select></div>
+                <div class="form-field"><label>Parking</label>
+                  <select name="parking"><option value="">Unknown</option><option value="true">Available</option><option value="false">Not Available</option></select></div>
+              </div>
+            </div>
+            <div class="form-section">
+              <h3>Rules</h3>
+              <div class="form-grid">
+                <div class="form-field"><label>Bachelor Allowed</label>
+                  <select name="bachelor_allowed"><option value="">Unknown</option><option value="true">Yes</option><option value="false">No</option></select></div>
+                <div class="form-field"><label>Family Only</label>
+                  <select name="family_only"><option value="false">No</option><option value="true">Yes</option></select></div>
+                <div class="form-field full"><label>Restrictions</label><input type="text" name="restrictions" placeholder="e.g. No pets, no overnight guests"/></div>
+              </div>
+            </div>
+            <div class="form-section">
+              <h3>Contact</h3>
+              <div class="form-grid">
+                <div class="form-field"><label>Phone</label><input type="text" name="phone" placeholder="01XXXXXXXXX"/></div>
+                <div class="form-field"><label>WhatsApp</label><input type="text" name="whatsapp" placeholder="01XXXXXXXXX"/></div>
+                <div class="form-field full"><label>Description</label><textarea name="description" placeholder="Describe the listing…"></textarea></div>
+              </div>
+            </div>
+            <div class="form-section">
+              <h3>Photos</h3>
+              <div class="upload-zone" id="upload-zone" onclick="document.getElementById('img-input').click()" ondragover="event.preventDefault();this.classList.add('drag')" ondragleave="this.classList.remove('drag')" ondrop="handleDrop(event)">
+                <input type="file" id="img-input" name="images" multiple accept="image/*" onchange="previewImages(this.files)"/>
+                <div style="font-size:32px;margin-bottom:8px">📷</div>
+                <div style="font-weight:500">Click or drag to upload images</div>
+                <div style="font-size:12px;color:var(--muted);margin-top:4px">JPG, PNG, WEBP — up to 10 files</div>
+              </div>
+              <div class="upload-previews" id="upload-previews"></div>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;padding:12px">Submit Listing</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: Filters -->
+    <div id="tab-filters" style="display:none">
+      <div class="table-wrap" style="max-width:600px">
+        <div class="modal-header" style="position:static;border-radius:12px 12px 0 0">
+          <h2>Alert Filters</h2>
+          <button class="btn btn-primary btn-sm" onclick="showNewFilter()">+ New Filter</button>
+        </div>
+        <div class="modal-body" id="filters-list">
+          <div class="loading"><div class="spinner"></div>Loading…</div>
+        </div>
+      </div>
+
+      <div class="table-wrap" style="max-width:600px;margin-top:16px;display:none" id="filter-form-wrap">
+        <div class="modal-header" style="position:static;border-radius:12px 12px 0 0"><h2>New Alert Filter</h2></div>
+        <div class="modal-body">
+          <div class="form-grid">
+            <div class="form-field"><label>Filter Name</label><input type="text" id="ff-name" placeholder="My Filter"/></div>
+            <div class="form-field"><label>Locations (comma-sep)</label><input type="text" id="ff-loc" placeholder="Gulshan,Banani"/></div>
+            <div class="form-field"><label>Min Rent</label><input type="number" id="ff-min"/></div>
+            <div class="form-field"><label>Max Rent</label><input type="number" id="ff-max"/></div>
+            <div class="form-field"><label>Min Rooms</label><input type="number" id="ff-rooms" min="1"/></div>
+            <div class="form-field"><label>Bachelor OK</label><select id="ff-bach"><option value="">Any</option><option value="true">Yes</option><option value="false">No</option></select></div>
+          </div>
+          <button class="btn btn-primary" style="margin-top:14px" onclick="saveFilter()">Save Filter</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</div>
+
+<!-- Detail Modal -->
+<div class="modal-overlay" id="detail-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 id="modal-title">Listing Details</h2>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast-container" id="toasts"></div>
+
+<script>
+const API = '/api';
+let currentPage = 1;
+let totalListings = 0;
+let debounceTimer;
+
+// ── Init ──────────────────────────────────────────────────────────────────────
+window.onload = () => {
+  loadStats();
+  loadListings();
+};
+
+// ── Tab switching ─────────────────────────────────────────────────────────────
+function showTab(name) {
+  ['listings','submit','filters'].forEach(t => {
+    document.getElementById('tab-'+t).style.display = t === name ? '' : 'none';
+  });
+  document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+  const titles = { listings: 'All Listings', submit: 'Submit Listing', filters: 'Alert Filters' };
+  document.getElementById('page-title').textContent = titles[name];
+  if (name === 'filters') loadFilters();
+}
+
+// ── Stats ─────────────────────────────────────────────────────────────────────
+async function loadStats() {
+  try {
+    const r = await fetch(`${API}/stats`);
+    const d = await r.json();
+    document.getElementById('stat-total').textContent = d.total_listings;
+    document.getElementById('stat-today').textContent = d.new_today;
+    document.getElementById('stat-urgent').textContent = d.urgent;
+    document.getElementById('stat-sources').textContent = Object.keys(d.by_source).length;
+    document.getElementById('s-total').textContent = d.total_listings;
+    document.getElementById('s-today').textContent = d.new_today;
+    document.getElementById('s-urgent').textContent = d.urgent;
+  } catch(e) { console.warn('Stats load failed', e); }
+}
+
+// ── Listings ──────────────────────────────────────────────────────────────────
+function debounceLoad() {
+  clearTimeout(debounceTimer);
+  debounceTimer = setTimeout(() => { currentPage = 1; loadListings(); }, 400);
+}
+
+function clearFilters() {
+  ['f-location','f-min','f-max','f-rooms','f-search'].forEach(id => document.getElementById(id).value = '');
+  ['f-bachelor','f-source','f-sort'].forEach(id => document.getElementById(id).value = id === 'f-sort' ? 'priority' : '');
+  currentPage = 1;
+  loadListings();
+}
+
+async function loadListings() {
+  const body = document.getElementById('listings-body');
+  body.innerHTML = '<div class="loading"><div class="spinner"></div>Loading…</div>';
+
+  const params = new URLSearchParams();
+  const loc = document.getElementById('f-location').value.trim();
+  const min = document.getElementById('f-min').value;
+  const max = document.getElementById('f-max').value;
+  const rooms = document.getElementById('f-rooms').value;
+  const bach = document.getElementById('f-bachelor').value;
+  const src = document.getElementById('f-source').value;
+  const sort = document.getElementById('f-sort').value;
+  const search = document.getElementById('f-search').value.trim();
+
+  if (loc) params.set('location', loc);
+  if (min) params.set('min_rent', min);
+  if (max) params.set('max_rent', max);
+  if (rooms) params.set('rooms', rooms);
+  if (bach) params.set('bachelor', bach);
+  if (src) params.set('source', src);
+  if (sort) params.set('sort', sort);
+  if (search) params.set('search', search);
+  params.set('page', currentPage);
+  params.set('limit', 20);
+
+  try {
+    const r = await fetch(`${API}/listings?${params}`);
+    const d = await r.json();
+    totalListings = d.total;
+    document.getElementById('result-count').textContent = `${d.total} listing${d.total !== 1 ? 's' : ''}`;
+    renderTable(d.listings);
+    renderPagination(d.total, d.page, d.limit);
+  } catch(e) {
+    body.innerHTML = `<div class="empty-state"><div class="icon">⚠️</div><p>Failed to load listings. Is the server running?</p></div>`;
+  }
+  loadStats();
+}
+
+function renderTable(listings) {
+  const body = document.getElementById('listings-body');
+  if (!listings.length) {
+    body.innerHTML = '<div class="empty-state"><div class="icon">🏠</div><p>No listings found. Try adjusting filters.</p></div>';
+    return;
+  }
+
+  const rows = listings.map(l => {
+    const rent = l.rent ? `<span class="rent-val">৳${l.rent.toLocaleString()}</span>` : '<span class="muted">N/A</span>';
+    const loc = l.location ? `<span class="location-val">${l.location}</span>` : '—';
+    const rooms = l.rooms || '—';
+    const phone = l.phone ? `<span class="phone-val">${l.phone}</span>` : '—';
+    const bachelor = l.bachelor_allowed === true ? '<span class="badge badge-green">✓ Yes</span>' :
+                     l.bachelor_allowed === false ? '<span class="badge badge-red">✗ No</span>' :
+                     '<span class="badge badge-muted">—</span>';
+    const sourceBadge = sourceTag(l.source);
+    const urgent = l.is_urgent ? '<span class="badge badge-orange">🚨 Urgent</span> ' : '';
+    const contacted = l.is_contacted ? '<span class="badge badge-green">✓</span>' : '';
+    const score = l.priority_score || 0;
+    const scoreBar = `<div class="score-bar">
+      <div class="score-fill"><div class="score-fill-inner" style="width:${Math.min(100,score)}%"></div></div>
+      <span style="font-size:11px;color:var(--muted)">${score.toFixed(0)}</span>
+    </div>`;
+
+    const img = l.images && l.images.length
+      ? `<img class="img-thumb" src="/${l.images[0].path}" onerror="this.style.display='none'" loading="lazy"/> <span class="img-count">${l.images.length > 1 ? '+' + (l.images.length - 1) : ''}</span>`
+      : '<span class="muted" style="font-size:11px">—</span>';
+
+    return `<tr class="${l.is_urgent ? 'urgent' : ''}" >
+      <td>${urgent}${contacted}</td>
+      <td>${rent}</td>
+      <td>${loc}</td>
+      <td>${rooms}</td>
+      <td>${bachelor}</td>
+      <td>${phone}</td>
+      <td>${sourceBadge}</td>
+      <td>${img}</td>
+      <td>${scoreBar}</td>
+      <td>
+        <div class="action-btns">
+          <button class="btn btn-ghost btn-sm" onclick="openDetail(${l.id})">View</button>
+          ${l.is_contacted ? '' : `<button class="btn btn-success btn-sm" onclick="markContacted(${l.id},event)">✓</button>`}
+        </div>
+      </td>
+    </tr>`;
+  }).join('');
+
+  body.innerHTML = `<table>
+    <thead>
+      <tr>
+        <th></th><th>Rent</th><th>Location</th><th>Rooms</th>
+        <th>Bachelor</th><th>Phone</th><th>Source</th><th>Photos</th>
+        <th>Score</th><th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>${rows}</tbody>
+  </table>`;
+}
+
+function sourceTag(src) {
+  const map = {
+    facebook_group: ['badge-cyan', '📘 FB Group'],
+    facebook_marketplace: ['badge-cyan', '🛒 Marketplace'],
+    website: ['badge-muted', '🌐 Website'],
+    user: ['badge-green', '👤 User'],
+  };
+  const [cls, label] = map[src] || ['badge-muted', src];
+  return `<span class="badge ${cls}">${label}</span>`;
+}
+
+function renderPagination(total, page, limit) {
+  const pages = Math.ceil(total / limit);
+  const pg = document.getElementById('pagination');
+  if (pages <= 1) { pg.innerHTML = ''; return; }
+
+  let html = '';
+  if (page > 1) html += `<button class="page-btn" onclick="goPage(${page-1})">‹</button>`;
+  for (let i = Math.max(1, page-2); i <= Math.min(pages, page+2); i++) {
+    html += `<button class="page-btn ${i===page?'active':''}" onclick="goPage(${i})">${i}</button>`;
+  }
+  if (page < pages) html += `<button class="page-btn" onclick="goPage(${page+1})">›</button>`;
+  html += `<span class="page-info">${page} / ${pages} pages</span>`;
+  pg.innerHTML = html;
+}
+
+function goPage(p) { currentPage = p; loadListings(); window.scrollTo(0,0); }
+
+// ── Detail modal ──────────────────────────────────────────────────────────────
+async function openDetail(id) {
+  const modal = document.getElementById('detail-modal');
+  document.getElementById('modal-body').innerHTML = '<div class="loading"><div class="spinner"></div></div>';
+  modal.classList.add('open');
+
+  try {
+    const r = await fetch(`${API}/listings/${id}`);
+    const l = await r.json();
+    document.getElementById('modal-title').textContent = `${l.location || 'Unknown'} — ${l.rent ? '৳' + l.rent.toLocaleString() : 'Rent N/A'}`;
+
+    const bool = v => v === true ? '✅ Yes' : v === false ? '❌ No' : '—';
+    const val = v => v || '—';
+
+    const gallery = l.images && l.images.length
+      ? `<div class="image-gallery">${l.images.map(img => `<img class="gallery-img" src="/${img.local_path}" onerror="this.style.display='none'" loading="lazy"/>`).join('')}</div>`
+      : '';
+
+    document.getElementById('modal-body').innerHTML = `
+      <div class="detail-grid">
+        <div class="detail-item"><label>Rent</label><div class="val money">${l.rent ? '৳' + l.rent.toLocaleString() : '—'}</div></div>
+        <div class="detail-item"><label>Location</label><div class="val">${val(l.location)}</div></div>
+        <div class="detail-item"><label>Rooms</label><div class="val">${val(l.rooms)}</div></div>
+        <div class="detail-item"><label>Flat Size</label><div class="val">${l.flat_size ? l.flat_size + ' sqft' : '—'}</div></div>
+        <div class="detail-item"><label>Gas</label><div class="val">${val(l.gas)}</div></div>
+        <div class="detail-item"><label>Electricity</label><div class="val">${val(l.electricity)}</div></div>
+        <div class="detail-item"><label>Parking</label><div class="val">${bool(l.parking)}</div></div>
+        <div class="detail-item"><label>Bachelor Allowed</label><div class="val">${bool(l.bachelor_allowed)}</div></div>
+        <div class="detail-item"><label>Phone</label><div class="val" style="color:var(--accent2)">${val(l.phone)}</div></div>
+        <div class="detail-item"><label>WhatsApp</label><div class="val" style="color:var(--green)">${val(l.whatsapp)}</div></div>
+        <div class="detail-item"><label>Source</label><div class="val">${l.source}</div></div>
+        <div class="detail-item"><label>Priority Score</label><div class="val">${(l.priority_score||0).toFixed(1)}</div></div>
+      </div>
+      ${gallery}
+      ${l.description ? `<div class="description-box">${l.description}</div>` : ''}
+      ${l.url ? `<a href="${l.url}" target="_blank" class="btn btn-ghost btn-sm" style="margin-bottom:14px">🔗 View Original</a>` : ''}
+      <div style="margin-bottom:8px;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px">Notes</div>
+      <textarea class="notes-input" id="modal-notes" placeholder="Add private notes…">${l.notes || ''}</textarea>
+      <div style="display:flex;gap:8px;margin-top:10px">
+        <button class="btn btn-primary btn-sm" onclick="saveNotes(${l.id})">Save Notes</button>
+        ${!l.is_contacted ? `<button class="btn btn-success btn-sm" onclick="markContacted(${l.id})">✓ Mark Contacted</button>` : '<span class="badge badge-green" style="padding:5px 10px">✓ Contacted</span>'}
+        <button class="btn btn-ghost btn-sm" onclick="deleteListing(${l.id})" style="margin-left:auto;color:var(--red)">Delete</button>
+      </div>
+    `;
+  } catch(e) {
+    document.getElementById('modal-body').innerHTML = '<p style="color:var(--red)">Failed to load listing.</p>';
+  }
+}
+
+function closeModal() { document.getElementById('detail-modal').classList.remove('open'); }
+document.getElementById('detail-modal').addEventListener('click', e => { if (e.target === e.currentTarget) closeModal(); });
+
+async function saveNotes(id) {
+  const notes = document.getElementById('modal-notes').value;
+  await fetch(`${API}/listings/${id}`, { method: 'PATCH', headers: {'Content-Type':'application/json'}, body: JSON.stringify({notes}) });
+  toast('Notes saved', 'success');
+}
+
+async function markContacted(id, e) {
+  if (e) e.stopPropagation();
+  await fetch(`${API}/listings/${id}`, { method: 'PATCH', headers: {'Content-Type':'application/json'}, body: JSON.stringify({is_contacted: true}) });
+  toast('Marked as contacted', 'success');
+  loadListings();
+}
+
+async function deleteListing(id) {
+  if (!confirm('Delete this listing?')) return;
+  await fetch(`${API}/listings/${id}`, { method: 'DELETE' });
+  closeModal();
+  toast('Listing deleted', 'success');
+  loadListings();
+}
+
+// ── Submit form ───────────────────────────────────────────────────────────────
+document.getElementById('submit-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const fd = new FormData(e.target);
+  // Add files
+  const files = document.getElementById('img-input').files;
+  for (let f of files) fd.append('images', f);
+
+  try {
+    const r = await fetch(`${API}/submit`, { method: 'POST', body: fd });
+    const d = await r.json();
+    if (d.listing_id) {
+      toast('Listing submitted successfully! ID: ' + d.listing_id, 'success');
+      e.target.reset();
+      document.getElementById('upload-previews').innerHTML = '';
+    }
+  } catch(err) {
+    toast('Submission failed: ' + err.message, 'error');
+  }
+});
+
+function previewImages(files) {
+  const prev = document.getElementById('upload-previews');
+  prev.innerHTML = '';
+  Array.from(files).slice(0,10).forEach(f => {
+    const img = document.createElement('img');
+    img.className = 'upload-preview-img';
+    img.src = URL.createObjectURL(f);
+    prev.appendChild(img);
+  });
+}
+
+function handleDrop(e) {
+  e.preventDefault();
+  document.getElementById('upload-zone').classList.remove('drag');
+  const dt = e.dataTransfer;
+  const input = document.getElementById('img-input');
+  input.files = dt.files;
+  previewImages(dt.files);
+}
+
+// ── Alert filters ─────────────────────────────────────────────────────────────
+async function loadFilters() {
+  const cont = document.getElementById('filters-list');
+  try {
+    const r = await fetch(`${API}/filters`);
+    const filters = await r.json();
+    if (!filters.length) {
+      cont.innerHTML = '<div class="empty-state"><div class="icon">🔔</div><p>No alert filters yet. Create one below.</p></div>';
+      return;
+    }
+    cont.innerHTML = filters.map(f => `
+      <div style="background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:14px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between">
+        <div>
+          <div style="font-weight:600">${f.name}</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:4px">
+            ${f.locations ? f.locations.join(', ') : 'Any location'} · 
+            ${f.min_rent || 0}–${f.max_rent || '∞'} BDT · 
+            Bachelor: ${f.bachelor_ok === null ? 'Any' : f.bachelor_ok ? 'Yes' : 'No'}
+          </div>
+        </div>
+        <button class="btn btn-ghost btn-sm" style="color:var(--red)" onclick="deleteFilter(${f.id})">Delete</button>
+      </div>
+    `).join('');
+  } catch(e) { cont.innerHTML = '<p style="color:var(--red)">Failed to load filters.</p>'; }
+}
+
+function showNewFilter() {
+  document.getElementById('filter-form-wrap').style.display = '';
+}
+
+async function saveFilter() {
+  const name = document.getElementById('ff-name').value.trim();
+  if (!name) { toast('Filter name required', 'error'); return; }
+  const locStr = document.getElementById('ff-loc').value.trim();
+  const body = {
+    name,
+    locations: locStr ? locStr.split(',').map(s => s.trim()) : null,
+    min_rent: document.getElementById('ff-min').value || null,
+    max_rent: document.getElementById('ff-max').value || null,
+    min_rooms: document.getElementById('ff-rooms').value || null,
+    bachelor_ok: document.getElementById('ff-bach').value === '' ? null : document.getElementById('ff-bach').value === 'true',
+  };
+  await fetch(`${API}/filters`, { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(body) });
+  toast('Filter saved', 'success');
+  document.getElementById('filter-form-wrap').style.display = 'none';
+  loadFilters();
+}
+
+async function deleteFilter(id) {
+  if (!confirm('Delete this filter?')) return;
+  await fetch(`${API}/filters/${id}`, { method: 'DELETE' });
+  toast('Filter deleted', 'success');
+  loadFilters();
+}
+
+// ── Scrape trigger ────────────────────────────────────────────────────────────
+async function triggerScrape() {
+  const btn = document.getElementById('nav-scrape');
+  btn.innerHTML = '<span class="icon">⏳</span> Running…';
+  try {
+    await fetch(`${API}/scrape/trigger`, { method: 'POST' });
+    toast('Scraping started in background', 'success');
+    setTimeout(() => { loadListings(); loadStats(); }, 5000);
+  } catch(e) { toast('Failed to trigger scrape', 'error'); }
+  setTimeout(() => btn.innerHTML = '<span class="icon">🔄</span> Trigger Scrape', 3000);
+}
+
+// ── Toast ─────────────────────────────────────────────────────────────────────
+function toast(msg, type = 'success') {
+  const c = document.getElementById('toasts');
+  const el = document.createElement('div');
+  el.className = `toast ${type}`;
+  el.innerHTML = `<span>${type === 'success' ? '✅' : '❌'}</span> ${msg}`;
+  c.appendChild(el);
+  setTimeout(() => el.remove(), 4000);
+}
+</script>
+</body>
+</html>
